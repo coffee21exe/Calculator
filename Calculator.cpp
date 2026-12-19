@@ -7,17 +7,24 @@
 #include "Parcer.h" 
 #include "IntToDouble.h" 
 #include "PolishLine.h" 
+#include "clocale" 
 using namespace std;
 
 int main()
+
 {
+	setlocale(LC_ALL, "Russian");
+    while (true) {
+        cout << "Введите выражение для вычисления:";
     string temp;
     double TempDouble = 0.0;
+
     getline(cin, temp);
     vector<Token> V;
     V = StringTokenCut(temp);
     V = PolStringBack(V);
     TempDouble = GettingFinalEquation(V);
     cout << TempDouble;
+}
 }
 

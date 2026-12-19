@@ -38,13 +38,19 @@ bool MainStack::IsEmptyStack() const {
     return TopIndex == -1;
 }
 
-int PriorityComeBack(const string Symbol) {
+int PriorityComeBack(const string Symbol , const Token Element) {
     if (Symbol == "*" || Symbol == "/") {
         return 2;
+    }
+    else if (Element.TokenType == TokenInfo::NEG) {
+
+        return 3;
+
     }
     else if (Symbol == "+" || Symbol == "-") {
         return 1;
     }
+    
     return 0;
 }
 
@@ -68,10 +74,15 @@ vector<Token> PolStringBack(const vector<Token>& V) {
                 OperationsStack.PopStack();
             }
         }
+        else if (V[i].TokenType == TokenInfo::NEG) {
+        
+			OperationsStack.PushStack(V[i]);
+
+        }
         else if (OneFrom(V[i].Symbol)) {
             while (!OperationsStack.IsEmptyStack() && 
                    OperationsStack.TopStack().Symbol != "(" && 
-                   PriorityComeBack(OperationsStack.TopStack().Symbol) >= PriorityComeBack(V[i].Symbol)) {
+                   PriorityComeBack(OperationsStack.TopStack().Symbol , OperationsStack.TopStack()) >= PriorityComeBack(V[i].Symbol , V[i])) {
                 NumbersStackFinal.push_back(OperationsStack.TopStack());
                 OperationsStack.PopStack();
             }

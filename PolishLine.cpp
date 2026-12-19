@@ -64,38 +64,50 @@ double GettingFinalEquation(vector<Token>& V) {
             Result.PushStackN(Temp);
 
 		}
+        if (V[i].TokenType == TokenInfo::NEG){
+            double one = Result.TopStackN();
+            Result.PopStackN();
+            double MidMean = -one;
+	        Result.PushStackN(MidMean);
+            continue;
+        }
         if (OneFrom(V[i].Symbol) == true) {
             if (!(Result.CountAmount() >= 2)) {
-        
-            throw runtime_error("Mistake. Not enought operands for counting. Recalculate");
 
-        }
+                throw runtime_error("Mistake. Not enought operands for counting. Recalculate");
+
+            }
+            
             double one = 0.0;
             double two = 0.0;
             double MidMean = 0.0;
+            
+            
             one = Result.TopStackN();
             Result.PopStackN();
             two = Result.TopStackN();
             Result.PopStackN();
-            if (V[i].Symbol == "+") {
             
+            if (V[i].Symbol == "+") {
+                
                 MidMean = one + two;
                 Result.PushStackN(MidMean);
             
             }
             if (V[i].Symbol == "-") {
-
+                
                 MidMean = two - one;
                 Result.PushStackN(MidMean);
 
             }
             if (V[i].Symbol == "*") {
-
+                
                 MidMean = one * two;
                 Result.PushStackN(MidMean);
 
             }
             if (V[i].Symbol == "/") {
+                
                 if (one == 0.0) {
                 
                     throw runtime_error("Dividing by zero is forbidden!");

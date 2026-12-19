@@ -80,9 +80,9 @@ vector<Token> StringTokenCut(const string& text) {
 			PutInVector.TokenType = TokenInfo::NONE;
 		}
 		else if (IsSpace(text[i]) == false && IsDigit(text[i]) == false) {
-		
+
 			switch (text[i]) {
-			
+
 			case('+'):
 				PutInVector.TokenType = TokenInfo::PLUS;
 				PutInVector.Symbol = text[i];
@@ -93,9 +93,22 @@ vector<Token> StringTokenCut(const string& text) {
 				break;
 
 			case('-'):
-				PutInVector.TokenType = TokenInfo::MINUS;
-				PutInVector.Symbol = text[i];
-				Vector.push_back(PutInVector);
+				if ((Vector.empty() || Vector.back().TokenType == TokenInfo::NONE) || Vector.back().TokenType == TokenInfo::LPAR 
+					|| 
+					OneFrom(Vector.back().Symbol) || Vector.back().TokenType == TokenInfo::NEG) {
+				
+					PutInVector.TokenType = TokenInfo::NEG;
+					PutInVector.Symbol = text[i];
+					Vector.push_back(PutInVector);
+					
+
+				}
+				else {
+					PutInVector.TokenType = TokenInfo::MINUS;
+					PutInVector.Symbol = text[i];
+					Vector.push_back(PutInVector);
+					
+				}
 				PutInVector.Symbol = "";
 				PutInVector.TokenType = TokenInfo::NONE;
 				i++;
