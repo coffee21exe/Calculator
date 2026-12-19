@@ -50,6 +50,11 @@ int PriorityComeBack(const string Symbol , const Token Element) {
     else if (Symbol == "+" || Symbol == "-") {
         return 1;
     }
+    else if (Symbol == "^") {
+    
+        return 4;
+        
+    }
     
     return 0;
 }
@@ -79,6 +84,12 @@ vector<Token> PolStringBack(const vector<Token>& V) {
 			OperationsStack.PushStack(V[i]);
 
         }
+        else if ((V[i].Symbol == OperationsStack.TopStack().Symbol) && V[i].Symbol == "^") {
+        
+            OperationsStack.PushStack(V[i]);
+            continue;
+
+        }
         else if (OneFrom(V[i].Symbol)) {
             while (!OperationsStack.IsEmptyStack() && 
                    OperationsStack.TopStack().Symbol != "(" && 
@@ -88,6 +99,7 @@ vector<Token> PolStringBack(const vector<Token>& V) {
             }
             OperationsStack.PushStack(V[i]);
         }
+
     }
 
     while (!OperationsStack.IsEmptyStack()) {

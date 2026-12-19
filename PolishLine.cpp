@@ -1,10 +1,10 @@
-
 #include <iostream>
 #include <vector>
 #include <cctype>
 #include "Parcer.h"
 #include "PolishLine.h"
 #include "IntToDouble.h"
+#include "POW_function.h"
 
 MainStackNumbers::MainStackNumbers() : Size(2), CurrentItems(0), TopIndex(-1) {
 	data = new double[Size];
@@ -115,6 +115,12 @@ double GettingFinalEquation(vector<Token>& V) {
                 }
                 MidMean = two / one;
                 Result.PushStackN(MidMean);
+
+            }
+            if (V[i].Symbol == "^") {
+            
+				MidMean = POW_function(two, one);
+				Result.PushStackN(MidMean);
 
             }
         

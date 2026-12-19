@@ -17,6 +17,7 @@ enum class TokenInfo {
 	RPAR,
 	EQ,
 	NEG,
+	POW,
 
 
 };

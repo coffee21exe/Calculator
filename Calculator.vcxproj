@@ -129,12 +129,14 @@
     <ClCompile Include="Lexer.cpp" />
     <ClCompile Include="Parcer.cpp" />
     <ClCompile Include="PolishLine.cpp" />
+    <ClCompile Include="POW_function_realisation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IntToDouble.h" />
     <ClInclude Include="Lexer.h" />
     <ClInclude Include="Parcer.h" />
     <ClInclude Include="PolishLine.h" />
+    <ClInclude Include="POW_function.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

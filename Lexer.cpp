@@ -24,7 +24,7 @@ bool OneFrom(const string Sym) {
 	if ((Sym) == "*" ||
 	 (Sym) == "/" ||
 	(Sym) == "+" ||
-		(Sym) == "-") {
+		(Sym) == "-" || (Sym) == "^") {
 	
 		return true;
 	}
@@ -154,6 +154,14 @@ vector<Token> StringTokenCut(const string& text) {
 
 			case('='):
 				PutInVector.TokenType = TokenInfo::EQ;
+				PutInVector.Symbol = text[i];
+				Vector.push_back(PutInVector);
+				PutInVector.Symbol = "";
+				PutInVector.TokenType = TokenInfo::NONE;
+				i++;
+				break;
+			case('^'):
+				PutInVector.TokenType = TokenInfo::POW;
 				PutInVector.Symbol = text[i];
 				Vector.push_back(PutInVector);
 				PutInVector.Symbol = "";
