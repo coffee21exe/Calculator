@@ -2,9 +2,9 @@
 #include <iostream>
 #include <vector>
 #include <cctype>
-#include "C:\Users\yegor\source\repos\Calculator\Parcer.h"
-#include "C:\Users\yegor\source\repos\Calculator\PolishLine.h"
-#include "C:\Users\yegor\source\repos\Calculator\IntToDouble.h"
+#include "Parcer.h"
+#include "PolishLine.h"
+#include "IntToDouble.h"
 
 MainStackNumbers::MainStackNumbers() : Size(2), CurrentItems(0), TopIndex(-1) {
 	data = new double[Size];

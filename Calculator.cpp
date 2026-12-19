@@ -3,10 +3,10 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "C:\Users\yegor\source\repos\Calculator\Lexer.h" 
-#include "C:\Users\yegor\source\repos\Calculator\Parcer.h" 
-#include "C:\Users\yegor\source\repos\Calculator\IntToDouble.h" 
-#include "C:\Users\yegor\source\repos\Calculator\PolishLine.h" 
+#include "Lexer.h" 
+#include "Parcer.h" 
+#include "IntToDouble.h" 
+#include "PolishLine.h" 
 using namespace std;
 
 int main()

@@ -2,8 +2,8 @@
 #include <string>
 #include <vector>
 #include <iostream>
-#include "C:\Users\yegor\source\repos\Calculator\Lexer.h"
-#include "C:\Users\yegor\source\repos\Calculator\IntToDouble.h"
+#include "Lexer.h"
+#include "IntToDouble.h"
 using namespace std;
 
 

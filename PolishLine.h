@@ -1,6 +1,6 @@
 #pragma once
 
-#include "C:\Users\yegor\source\repos\Calculator\Parcer.h"
+#include "Parcer.h"
 #include <vector>
 #include <iostream>
 
