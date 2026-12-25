@@ -130,8 +130,10 @@
     <ClCompile Include="Parcer.cpp" />
     <ClCompile Include="PolishLine.cpp" />
     <ClCompile Include="POW_function_realisation.cpp" />
+    <ClCompile Include="sqrt_function_realization.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="SQRT.h" />
     <ClInclude Include="IntToDouble.h" />
     <ClInclude Include="Lexer.h" />
     <ClInclude Include="Parcer.h" />

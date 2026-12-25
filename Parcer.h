@@ -7,7 +7,7 @@
 using namespace std;
 
 vector<Token> PolStringBack(const vector<Token>& V);
-int PriorityComeBack(const string Symbol);
+int PriorityComeBack(const string Symbol , const Token Element);
 
 class MainStack {
 private:

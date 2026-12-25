@@ -39,6 +39,9 @@
     <ClCompile Include="POW_function_realisation.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="sqrt_function_realization.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Lexer.h">
@@ -54,6 +57,9 @@
       <Filter>Include</Filter>
     </ClInclude>
     <ClInclude Include="POW_function.h">
+      <Filter>Include</Filter>
+    </ClInclude>
+    <ClInclude Include="SQRT.h">
       <Filter>Include</Filter>
     </ClInclude>
   </ItemGroup>

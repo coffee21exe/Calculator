@@ -9,6 +9,7 @@
 #include "PolishLine.h" 
 #include "clocale" 
 #include "POW_function.h" 
+#include "SQRT.h" 
 using namespace std;
 
 int main()
