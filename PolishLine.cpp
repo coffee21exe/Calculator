@@ -74,7 +74,7 @@ double GettingFinalEquation(vector<Token>& V) {
         if (OneFrom(V[i].Symbol) == true) {
             if (!(Result.CountAmount() >= 2)) {
 
-                throw runtime_error("Mistake. Not enought operands for counting. Recalculate");
+                throw ("Mistake. Not enought operands for counting. Recalculate");
 
             }
             
@@ -110,7 +110,7 @@ double GettingFinalEquation(vector<Token>& V) {
                 
                 if (one == 0.0) {
                 
-                    throw runtime_error("Dividing by zero is forbidden!");
+                    throw ("Dividing by zero is forbidden!");
 
                 }
                 MidMean = two / one;
@@ -118,10 +118,11 @@ double GettingFinalEquation(vector<Token>& V) {
 
             }
             if (V[i].Symbol == "^") {
-            
-				MidMean = POW_function(two, one);
-				Result.PushStackN(MidMean);
-
+                
+               
+               MidMean = POW_function(two, one);
+               Result.PushStackN(MidMean);
+                
             }
         
         }
@@ -129,7 +130,7 @@ double GettingFinalEquation(vector<Token>& V) {
 	}
     if (Result.CountAmount() != 1) {
     
-        throw runtime_error("One operator or operand was skipped! Recalculate");
+        throw ("One operator or operand was skipped! Recalculate");
     
     }
     return Result.TopStackN();

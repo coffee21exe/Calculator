@@ -170,7 +170,7 @@ vector<Token> StringTokenCut(const string& text) {
 				break;
 
 			default:
-				throw runtime_error(format("Undetecrable symbol '{}' on position {}! Recalculate " , text[i] , i + 1));
+				throw (format("Undetecrable symbol '{}' on position {}! Recalculate " , text[i] , i + 1));
 			}
 		
 		}

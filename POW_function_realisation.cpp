@@ -7,25 +7,33 @@ using namespace std;
 
 double POW_function(const double base,const  int exponent) {
 
-	if (exponent == 0) {
+	if (exponent == 0 && base != 0) {
 	
 		return (1);
 
 	}
-	if (exponent == 1) {
+	if (exponent == 1 && base != 0) {
 	
 		return (base);
 
 	}
-	if (exponent == -1) {
+	if (exponent == -1 && base != 0) {
 	
 		return (1/base);
 
 	}
+	if (exponent <= 0 && base == 0) {
+
+		throw ("Dividing by zero is forbidden! (pow function)");
+
+	}
+	
+	
+
 
 	if (exponent < 0) {
 	
-		return (POW_function(base, -exponent));
+		return (1/(POW_function(base, -exponent)));
 	
 	}
 
